@@ -197,6 +197,11 @@ python main.py --model openai/gpt-oss-120b --source text_file --text-file my_sen
 python main.py --model openai/gpt-oss-120b --source csv --csv-file csv-files/book-project-hail-mari-until-page62.csv --tags "Source::Project_Hail_Mary,Topic::SciFi,Type::Book"
 ```
 
+**TV series and films (Better Call Saul, 2026-12-05):**
+*   Tag them `Type::TV` plus `Source::<Show_Name>`, e.g. `--tags "Source::Better_Call_Saul,Type::TV"`. Not `Type::TV_Series`; it was merged into `Type::TV`.
+*   The script always adds notes to `sentence-mining::english`. Better Call Saul cards live in their own deck, `Better Call Saul`: after a run, move the new ones there (Browse → search `tag:Source::Better_Call_Saul deck:sentence-mining::english` → Change Deck). Moving keeps review history.
+*   Those cards were edited by hand after import, and the script doesn't generate this yet: every blank has a short Russian cue (`{{c1::dirty::продажный}}` shows `[продажный]` instead of `[...]`), a few lines start with a context line (`<span class="ctx">Mike, about his son:</span>`), and fun idioms get a one-line origin after the definition (`<span class="origin">Origin: …</span>`). The LLM often defined the dictionary's first sense instead of the scene's (`dirty` = corrupt, `the mark` = con victim), so check definitions against the scene.
+
 # Cron Job Setup Instructions
 
 ## Step 1: Make the Bash Script Executable
